@@ -1,7 +1,8 @@
 package com.mahjongbuddy.security;
 
-import java.security.Key;
 import java.util.Date;
+
+import javax.crypto.SecretKey;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -10,22 +11,15 @@ import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
-import io.jsonwebtoken.io.Decoders;
-import io.jsonwebtoken.security.Keys;
-import jakarta.annotation.PostConstruct;
 
 @Component
 public class JwtTokenProvider {
-   @Value("${jwt.secret}")
-   private String secret;
-   @Value("${jwt.expire}")
-   private long validityMs;
-   private Key key;
-   
-   @PostConstruct
-   public void init() {
-       byte[] keyBytes = Decoders.BASE64.decode(secret);
-       this.key = Keys.hmacShaKeyFor(keyBytes);
+   private final SecretKey key;
+   private final long validityMs;
+
+   public JwtTokenProvider(SecretKey jwtSigningKey, @Value("${jwt.expire}") long validityMs) {
+       this.key = jwtSigningKey;
+       this.validityMs = validityMs;
    }
 
 // 依 userId + nickname 簽發 JWT
