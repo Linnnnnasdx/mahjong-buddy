@@ -7,7 +7,7 @@ import { JwtResponse, LoginRequest, RegisterRequest } from './auth.module';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-  private readonly base = 'http://localhost:8080/api/users';
+  private readonly base = '/api/users';
   constructor(
     private http: HttpClient,
     private tok: AuthTokenService,

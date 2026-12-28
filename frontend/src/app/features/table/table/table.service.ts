@@ -7,7 +7,7 @@ import { TableRequestDto } from '../table-request-dto.model';
 
 @Injectable({ providedIn: 'root' })
 export class TableService {
-  private readonly base = 'http://localhost:8080/api/tables';
+  private readonly base = '/api/tables';
   constructor(private http: HttpClient) {}
   // 取得開放中牌桌
   listOpen(): Observable<TableListDto[]> {

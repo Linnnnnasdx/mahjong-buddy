@@ -4,7 +4,7 @@ import { ChangePasswordDto, UserProfileDto } from './profile.model';
 
 @Injectable({ providedIn: 'root' })
 export class ProfileService {
-  private base = 'http://localhost:8080/api/users/me';
+  private base = '/api/users/me';
   constructor(private http: HttpClient) {}
   get() {
     return this.http.get<UserProfileDto>(this.base);

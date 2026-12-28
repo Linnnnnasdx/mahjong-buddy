@@ -5,7 +5,7 @@ import { Notification } from './notification.model';
 
 @Injectable({ providedIn: 'root' })
 export class NotificationService{
-  private base = 'http://localhost:8080/api/notifications';
+  private base = '/api/notifications';
 
   private unreadCount$ = new BehaviorSubject<number>(0);
   readonly unread$ = this.unreadCount$.asObservable();

@@ -5,7 +5,7 @@ import { JoinRequestDecision, JoinRequestView } from './join-request-dto';
 
 @Injectable({ providedIn: 'root' })
 export class JoinRequestService {
-  private base = 'http://localhost:8080/api/tables';
+  private base = '/api/tables';
   constructor(private http: HttpClient) {}
   // 送出申請
   request(tableId: number): Observable<number> {
