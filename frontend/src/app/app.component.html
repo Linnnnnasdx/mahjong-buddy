@@ -1,0 +1,56 @@
+<nav
+  class="navbar navbar-expand-lg navbar-dark fixed-top"
+  style="background-color: darkolivegreen"
+>
+  <div class="container-fluid">
+    <a class="navbar-brand" routerLink="/tables">找牌咖🀄</a>
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item" *ngIf="isLoggedIn()">
+          <a class="nav-link" routerLink="/tables">牌桌列表</a>
+        </li>
+        <li class="nav-item" *ngIf="isLoggedIn()">
+          <a class="nav-link" routerLink="/tables/mine">我的牌桌</a>
+        </li>
+        <li class="nav-item" *ngIf="isLoggedIn()">
+          <a class="nav-link" routerLink="/tables/joined">已加入</a>
+        </li>
+      </ul>
+      <ul class="navbar-nav me-2">
+        <li class="nav-item" *ngIf="isLoggedIn()">
+          <a class="nav-link position-relative" routerLink="/notifications" 
+            ><i class="bi bi-bell"></i>
+            <ng-container *ngIf="unread$ | async as c">
+              <span
+                *ngIf="c > 0"
+                class="position-absolute top-5 start-0 translate-middle badge rounded-pill bg-danger"
+              >
+                {{ c }}
+              </span>
+            </ng-container>
+          </a>
+        </li>
+        <li class="nav-item" *ngIf="isLoggedIn() && nickname$">
+          <a class="nav-link" routerLink="/me">目前登入 : {{nickname$ | async}}</a>
+        </li>
+      </ul>
+      <button
+        class="btn btn-sm btn-outline-light"
+        *ngIf="isLoggedIn(); else loginBtn"
+        (click)="logout()"
+      >
+        登出
+      </button>
+      <ng-template #loginBtn>
+        <a class="btn btn-sm btn-outline-light" routerLink="/auth/login"
+          >登入</a
+        >
+      </ng-template>
+    </div>
+  </div>
+</nav>
+<!-- 主要內容 -->
+<div class="main-content" style="margin-top: 30px">
+    <router-outlet></router-outlet>
+  </div>
+  

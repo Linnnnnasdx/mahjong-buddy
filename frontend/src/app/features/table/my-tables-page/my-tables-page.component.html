@@ -1,0 +1,85 @@
+<div class="container my-4">
+  <!-- 顯示訊息 -->
+  <div *ngIf="errMsg" class="alert alert-danger">
+    {{ errMsg }}
+  </div>
+  <div *ngIf="sucMsg" class="alert alert-success">
+    {{ sucMsg }}
+  </div>
+  <!-- 新增/編輯 表單 -->
+  <div class="card mb-4 p-3" style="opacity: 0.9">
+    <h5>{{ isEdit ? "編輯牌桌" : "新增牌桌" }}</h5>
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label">標題</label>
+        <input class="form-control" formControlName="title" />
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">地址</label>
+        <input class="form-control" formControlName="address" />
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">開始時間</label>
+        <input
+          type="datetime-local"
+          class="form-control"
+          formControlName="startTime"
+        />
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">規則說明</label>
+        <textarea class="form-control" formControlName="ruleNote"></textarea>
+      </div>
+      <div class="col-12 text-end">
+        <button type="submit" class="btn btn-success">
+          {{ isEdit ? "更新" : "新增" }}
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div *ngIf="loading" class="text-center">
+    <div class="spinner-border text-primary"></div>
+  </div>
+
+  <!-- 列表 -->
+  <div
+    class="row row-cols-1 row-cols-md-2 g-4"
+    *ngIf="!loading"
+    style="opacity: 0.9"
+  >
+    <div *ngIf="tables.length === 0">
+      <h4>😰目前沒有已建立的牌桌😰</h4>
+    </div>
+    <div class="col" *ngFor="let t of tables">
+      <div class="card h-100 border-primary">
+        <button
+          class="btn btn-sm btn-outline-info"
+          style="position: absolute; top: 10px; right: 10px"
+          (click)="goRequestPage(t.id)"
+        >
+          審核
+        </button>
+        <div class="card-body">
+          <h5 class="card-title">{{ t.title }}</h5>
+          <p class="card-text"><i class="bi bi-geo-alt"></i> {{ t.address }}</p>
+          <p class="card-text">
+            <i class="bi bi-calendar3"></i>
+            {{ t.startTime | date : "yyyy/MM/dd HH:mm" }}
+          </p>
+        </div>
+        <div class="card-footer d-flex justify-content-between">
+          <button class="btn btn-sm btn-outline-secondary" (click)="onEdit(t)">
+            編輯
+          </button>
+          <button
+            class="btn btn-sm btn-outline-danger"
+            (click)="onDelete(t.id)"
+          >
+            刪除
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

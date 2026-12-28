@@ -1,0 +1,36 @@
+<div class="container my-5" style="text-align: center">
+  <div
+    class="row justify-content-center"
+    *ngIf="!loading"
+    style="opacity: 0.9"
+  >
+    <div class="col-lg-9 col-xl-6">
+      <div class="card shadow-sm">
+        <div class="card-body p-5">
+          <h3 class="mb-4" style="color:darkolivegreen;">
+            <i class="bi bi-person-check me-2"></i>身分驗證</h3>
+          <form
+            [formGroup]="form"
+            (ngSubmit)="onSubmit()"
+            novalidate
+            class="col-md-6 mx-auto"
+          >
+            <div class="mb-4">
+              <label class="form-label"
+                >請輸入您在個人資料中填寫的<br>聯絡方式</label
+              >
+              <input class="form-control" formControlName="contact" placeholder="手機號碼"/>
+            </div>
+            <div *ngIf="errmsg" class="text-danger mb-2">{{ errmsg }}</div>
+            <button
+              class="btn btn-primary"
+              [disabled]="form.invalid || loading"
+            >
+              下一步
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,121 @@
+<div class="container my-5" style="text-align: center">
+  <div *ngIf="loading" class="text-center my-5">
+    <div class="spinner-border text-success"></div>
+  </div>
+  <!-- 內容 -->
+  <div class="row justify-content-center" *ngIf="!loading" style="opacity: 0.9">
+    <div class="col-lg-7 col-xl-6">
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+          <!-- 錯誤訊息 -->
+          <div *ngIf="errMsg && !loading" class="alert alert-danger shadow-sm">
+            {{ errMsg }}
+          </div>
+          <h2 class="mb-4" style="color: darkslategrey">
+            <i class="bi bi-person-lines-fill me-2"></i> 我的個人資料
+          </h2>
+          <span class="badge bg-primary-subtle text-primary-emphasis mb-2">
+            {{ isEdit ? "編輯模式" : "檢視模式" }}
+          </span>
+          <!-- 表單 -->
+          <form
+            [formGroup]="form"
+            (ngSubmit)="onSubmit()"
+            class="row g-3"
+            novalidate
+          >
+            <!-- 暱稱 -->
+            <div class="col-12 col-md-6">
+              <label class="form-label fw-semibold">
+                <i class="bi bi-person-fill me-1 text-secondary"></i> 暱稱
+                <span class="text-danger">*</span>
+              </label>
+              <input
+                type="text"
+                class="form-control"
+                placeholder="最多 20 字"
+                formControlName="nickname"
+                [readonly]="!isEdit"
+              />
+              <div
+                class="invalid-feedback d-block"
+                *ngIf="
+                  form.controls.nickname.touched &&
+                  form.controls.nickname.invalid
+                "
+              >
+                必填，最多 20 字
+              </div>
+            </div>
+            <!-- 聯絡方式 -->
+            <div class="col-12 col-md-6">
+              <label class="form-label fw-semibold">
+                <i class="bi bi-envelope-at-fill me-1 text-secondary"></i>
+                聯絡方式
+              </label>
+              <input
+                type="text"
+                class="form-control"
+                placeholder="手機號碼"
+                formControlName="contact"
+                [readonly]="!isEdit"
+              />
+            </div>
+            <!-- 自我介紹 -->
+            <div class="col-12">
+              <label class="form-label fw-semibold">
+                <i class="bi bi-chat-left-text-fill me-1 text-secondary"></i>
+                自我介紹
+              </label>
+              <textarea
+                rows="4"
+                class="form-control"
+                placeholder="上限 300 字"
+                formControlName="introduce"
+                [readonly]="!isEdit"
+              ></textarea>
+            </div>
+            <hr class="my-0" />
+            <!-- 按鈕列 -->
+            <div class="d-flex justify-content-end gap-2 pt-3">
+              <!-- 檢視模式：顯示編輯 -->
+              <button
+                *ngIf="!isEdit"
+                type="button"
+                class="btn btn-outline-primary px-4"
+                (click)="onEdit()"
+              >
+                <i class="bi bi-pencil-square me-1"></i> 編輯
+              </button>
+              <!-- 編輯模式-->
+              <ng-container *ngIf="isEdit">
+                <button
+                  *ngIf="form.value.contact"
+                  type="button"
+                  class="btn btn-outline-warning"
+                  (click)="goVerify()"
+                >
+                  <i class="bi bi-key-fill me-1"></i> 修改密碼
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-outline-secondary px-4"
+                  (click)="onCancel()"
+                >
+                  取消
+                </button>
+                <button
+                  type="submit"
+                  class="btn btn-success px-4"
+                  [disabled]="form.invalid"
+                >
+                  <i class="bi bi-check2-circle me-1"></i> 儲存
+                </button>
+              </ng-container>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

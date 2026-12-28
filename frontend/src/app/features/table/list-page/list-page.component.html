@@ -1,0 +1,62 @@
+<div class="container my-4">
+  <!-- 搜尋列 -->
+  <form class="row g-2 align-items-end" style="opacity:0.9;" (ngSubmit)="search()">
+    <div class="col-md-5">
+      <label class="form-label">關鍵字</label>
+      <input
+        class="form-control"
+        [(ngModel)]="kw"
+        name="kw"
+        placeholder="房間名稱 / 地點"
+      />
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">日期</label>
+      <input type="date" class="form-control" [(ngModel)]="date" name="date" />
+    </div>
+    <div class="col-md-4">
+      <button class="btn btn-outline-success me-2">🔍</button>
+      <button type="button" class="btn btn-secondary" (click)="clear()">
+        ALL
+      </button>
+    </div>
+  </form>
+  <!-- Loading -->
+  <div *ngIf="loading" class="text-center my-5">
+    <div class="spinner-border text-primary"></div>
+  </div>
+  <!-- 牌桌列表 -->
+  <div class="row row-cols-1 row-cols-md-2 g-4 mt-3" *ngIf="!loading">
+    <div *ngIf="tables.length ===0 ">
+      <h4>🥱目前沒有任何牌桌🥱</h4>
+    </div>
+    <div class="col" *ngFor="let t of tables" style="opacity:0.9;">
+      <!-- 點擊路由跳轉 -->
+      <a
+        class="card h-100 text-decoration-none text-reset border-danger-subtle"
+        routerLink="/tables/{{ t.id }}"
+      >
+        <div class="card-body">
+          <h5 class="card-title">{{ t.title }}</h5>
+          <p class="card-text mb-1">
+            <i class="bi bi-geo-alt"></i> {{ t.address }}
+          </p>
+          <p class="card-text mb-1">
+            <i class="bi bi-calendar3"></i>
+            {{ t.startTime | date : "yyyy/MM/dd HH:mm" }}
+          </p>
+          <p class="card-text">
+            <i class="bi bi-people"></i> {{ t.currentMembers }}/4
+          </p>
+        </div>
+        <!-- 狀態標籤 -->
+        <div
+          class="card-footer text-end"
+          [ngClass]="{ 'text-muted': t.status !== 'OPEN' }"
+        >
+          {{ t.status === "OPEN" ? "可加入" : "已關閉" }}
+        </div>
+      </a>
+    </div>
+  </div>
+</div>

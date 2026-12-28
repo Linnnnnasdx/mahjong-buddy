@@ -8,11 +8,11 @@
 		<version>3.4.4</version>
 		<relativePath /> <!-- lookup parent from repository -->
 	</parent>
-	<groupId>com.ctbcbank</groupId>
-	<artifactId>BIGLAB</artifactId>
+	<groupId>com.mahjongbuddy</groupId>
+	<artifactId>mahjong-buddy-backend</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>BIGLAB</name>
-	<description>Demo project for Spring Boot</description>
+	<name>mahjong-buddy-backend</name>
+	<description>Backend API for Mahjong Buddy (找牌咖)</description>
 	<url />
 	<licenses>
 		<license />

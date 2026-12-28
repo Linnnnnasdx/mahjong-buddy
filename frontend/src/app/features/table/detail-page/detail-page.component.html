@@ -1,0 +1,49 @@
+<div class="container my-4" *ngIf="!loading; else spin" style="opacity:0.9;">
+  <a routerLink="/tables" class="btn btn-outline-secondary mb-3">
+    ← 返回列表
+  </a>
+  <h2>{{ d.title }}</h2>
+  <ul class="list-group mb-3">
+    <li class="list-group-item">
+      <i class="bi bi-person"></i> 房主：{{ d.ownerNickName }}
+    </li>
+    <li class="list-group-item">
+      <i class="bi bi-geo"></i> 地址：{{ d.address }}
+    </li>
+    <li class="list-group-item">
+      <i class="bi bi-calendar2"></i>
+      開局時間：{{ d.startTime | date : "yyyy/MM/dd HH:mm" }}
+    </li>
+    <li class="list-group-item">
+      <i class="bi bi-people"></i>
+      目前人數：{{ d.currentMembers }}/4
+    </li>
+    <li class="list-group-item">
+      <i class="bi bi-pin-angle"></i>
+      規則：{{ d.ruleNote }}
+    </li>
+    <li class="list-group-item">
+      <span class="badge bg-info">{{ d.status }}</span>
+    </li>
+  </ul>
+  <button
+    *ngIf="d.status === 'OPEN' && d.role === 'GUEST'"
+    class="btn btn-primary"
+    (click)="onRequestJoin()"
+  >
+    申請加入
+  </button>
+  <button
+    *ngIf="d.role === 'MEMBER'"
+    class="btn btn-outline-danger"
+    (click)="onQuit()"
+  >
+    退出牌桌
+  </button>
+</div>
+<ng-template #spin>
+  <div class="text-center my-5">
+    <div class="spinner-border text-primary"></div>
+  </div>
+</ng-template>
+

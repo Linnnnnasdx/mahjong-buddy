@@ -1,0 +1,29 @@
+<div class="container my-4">
+  <h3 class="mb-3">通知中心</h3>
+  <div *ngIf="loading" class="text-center my-5">
+    <span class="spinner-border"></span>
+  </div>
+  <ul class="list-group" style="opacity:0.9;">
+    <li
+      *ngFor="let n of list"
+      class="list-group-item d-flex justify-content-between align-items-start"
+      [class.list-group-item-warning]="!n.isRead"
+      (click)="onListNotification(n)"
+    >
+      <div>
+        <div class="fw-medium">{{ n.message }}</div>
+        <small class="text-muted">{{
+          n.createdAt | date : "yyyy/MM/dd HH:mm"
+        }}</small>
+      </div>
+      <span
+        *ngIf="!n.isRead"
+        class="badge bg-danger rounded-pill align-self-center"
+        >NEW</span
+      >
+    </li>
+  </ul>
+  <button class="btn btn-outline-secondary btn-sm mt-3" (click)="reload()">
+    重新整理
+  </button>
+</div>

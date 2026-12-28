@@ -1,0 +1,10 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-image: url('/assets/6.jpg');
+    background-position: bottom;
+    background-attachment: fixed;
+    background-size: 50%;
+    background-repeat: no-repeat;
+  }
+  

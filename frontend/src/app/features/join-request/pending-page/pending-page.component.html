@@ -1,0 +1,36 @@
+<div class="container my-4">
+  <a routerLink="/tables/mine" class="btn btn-outline-secondary mb-3">
+    ← 返回
+  </a>
+  <h3>待審核申請 (Table {{ tableId }})</h3>
+  <div *ngIf="loading" class="text-center my-3">
+    <div class="spinner-border"></div>
+  </div>
+  <table *ngIf="!loading" class="table" style="opacity:0.9">
+    <thead *ngIf="requests.length > 0">
+      <tr>
+        <th>申請者</th>
+        <th>時間</th>
+        <th>動作</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let r of requests">
+        <td>{{ r.userNickname }}</td>
+        <td>{{ r.requestedAt | date : "yyyy/MM/dd HH:mm" }}</td>
+        <td>
+          <button
+            class="btn btn-sm btn-success me-1"
+            (click)="onDecide(r, true)"
+          >
+            同意
+          </button>
+          <button class="btn btn-sm btn-danger" (click)="onDecide(r, false)">
+            拒絕
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 *ngIf="requests.length === 0">目前該房間沒有待審核的申請👌</h5>
+</div>
